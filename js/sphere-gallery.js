@@ -45,6 +45,13 @@
     let rotY = 0;
     let velX = 0;
     let velY = 0;
+    let gyroX = 0;
+    let gyroY = 0;
+    let targetGyroX = 0;
+    let targetGyroY = 0;
+    let baseBeta = null;
+    let baseGamma = null;
+    let gyroListening = false;
     let zoom = 1;
     let autoRotate = true;
     let isDragging = false;
@@ -54,6 +61,39 @@
     let hoverPaused = false;
     let activePhotoIdx = 0;
     let sphereItems = [];
+
+    const handleDeviceOrientation = (e) => {
+      if (e.beta == null || e.gamma == null) return;
+      if (baseBeta === null) {
+        baseBeta = e.beta;
+        baseGamma = e.gamma;
+      }
+      const dGamma = e.gamma - baseGamma;
+      const dBeta = e.beta - baseBeta;
+      targetGyroY = Math.max(-0.36, Math.min(0.36, dGamma * 0.008));
+      targetGyroX = Math.max(-0.26, Math.min(0.26, dBeta * 0.006));
+    };
+
+    const enableGyroscope = () => {
+      if (gyroListening || typeof window === "undefined" || !("DeviceOrientationEvent" in window)) return;
+      if (typeof DeviceOrientationEvent.requestPermission === "function") {
+        DeviceOrientationEvent.requestPermission()
+          .then((state) => {
+            if (state === "granted") {
+              gyroListening = true;
+              window.addEventListener("deviceorientation", handleDeviceOrientation, { passive: true });
+            }
+          })
+          .catch(() => {});
+      } else {
+        gyroListening = true;
+        window.addEventListener("deviceorientation", handleDeviceOrientation, { passive: true });
+      }
+    };
+
+    if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission !== "function") {
+      enableGyroscope();
+    }
 
     const ctx = wireCanvas.getContext("2d");
 
@@ -193,7 +233,7 @@
       }
     }
 
-    function drawWireframeSphere(w, h, radius) {
+    function drawWireframeSphere(w, h, radius, effectiveRotX, effectiveRotY) {
       ctx.clearRect(0, 0, w, h);
       const cx = w / 2;
       const cy = h / 2;
@@ -221,7 +261,7 @@
         ctx.beginPath();
         for (let s = 0; s <= 48; s++) {
           const theta = (s / 48) * Math.PI * 2;
-          const p = rotatePoint({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r }, rotX, rotY);
+          const p = rotatePoint({ x: Math.cos(theta) * r, y, z: Math.sin(theta) * r }, effectiveRotX, effectiveRotY);
           const scale = fov / (fov - p.z * radius);
           const sx = cx + p.x * radius * scale;
           const sy = cy + p.y * radius * scale;
@@ -244,8 +284,8 @@
               y: Math.cos(phi),
               z: Math.sin(phi) * Math.sin(theta)
             },
-            rotX,
-            rotY
+            effectiveRotX,
+            effectiveRotY
           );
           const scale = fov / (fov - p.z * radius);
           const sx = cx + p.x * radius * scale;
@@ -259,7 +299,7 @@
 
       // Partículas orbitales 3D
       starPoints.forEach((sp) => {
-        const p = rotatePoint(sp, rotX, rotY);
+        const p = rotatePoint(sp, effectiveRotX, effectiveRotY);
         const scale = fov / (fov - p.z * radius * 1.06);
         const sx = cx + p.x * radius * 1.06 * scale;
         const sy = cy + p.y * radius * 1.06 * scale;
@@ -273,8 +313,8 @@
 
     function updateSphereFrame() {
       const rect = viewport.getBoundingClientRect();
-      const w = Math.max(300, rect.width);
-      const h = Math.max(360, rect.height);
+      const w = Math.max(280, rect.width);
+      const h = Math.max(340, rect.height);
 
       if (wireCanvas.width !== Math.round(w) || wireCanvas.height !== Math.round(h)) {
         wireCanvas.width = Math.round(w);
@@ -291,23 +331,30 @@
         }
       }
 
+      gyroX += (targetGyroX - gyroX) * 0.08;
+      gyroY += (targetGyroY - gyroY) * 0.08;
+
       // Limitar inclinación vertical para mantener orientación cómoda
       rotX = Math.max(-1.15, Math.min(1.15, rotX));
 
-      const baseRadius = Math.min(w, h) * 0.34 * zoom;
+      const effectiveRotX = Math.max(-1.25, Math.min(1.25, rotX + gyroX));
+      const effectiveRotY = rotY + gyroY;
+
+      const isCompact = w < 540;
+      const baseRadius = Math.min(w, h) * (isCompact ? 0.3 : 0.34) * zoom;
       const fov = baseRadius * 3.1;
       const cx = w / 2;
       const cy = h / 2;
 
-      drawWireframeSphere(w, h, baseRadius);
+      drawWireframeSphere(w, h, baseRadius, effectiveRotX, effectiveRotY);
 
       sphereItems.forEach((item) => {
-        const p = rotatePoint(item.coord, rotX, rotY);
+        const p = rotatePoint(item.coord, effectiveRotX, effectiveRotY);
         const depthScale = fov / (fov - p.z * baseRadius);
         const sx = cx + p.x * baseRadius * depthScale;
         const sy = cy + p.y * baseRadius * depthScale;
         const depthNorm = (p.z + 1) / 2; // 0 atrás, 1 al frente
-        const cardScale = (0.56 + depthNorm * 0.56) * Math.min(1.18, Math.max(0.78, zoom * 0.92));
+        const cardScale = (0.56 + depthNorm * 0.56) * Math.min(1.18, Math.max(0.76, zoom * 0.92));
         const opacity = 0.32 + depthNorm * 0.68;
 
         item.el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) translate(-50%, -50%) scale(${cardScale.toFixed(3)})`;
@@ -362,6 +409,7 @@
     viewport.addEventListener(
       "touchstart",
       (e) => {
+        enableGyroscope();
         if (e.touches.length === 1) {
           startDrag(e.touches[0].clientX, e.touches[0].clientY);
         }
@@ -394,7 +442,7 @@
         autoRotate = !autoRotate;
         autoRotateBtn.classList.toggle("is-active", autoRotate);
         autoRotateBtn.setAttribute("aria-pressed", String(autoRotate));
-        autoRotateBtn.textContent = autoRotate ? "⏸ Auto-rotar" : "▶ Auto-rotar";
+        autoRotateBtn.textContent = autoRotate ? "Auto-rotar" : "Reanudar";
       });
     }
 

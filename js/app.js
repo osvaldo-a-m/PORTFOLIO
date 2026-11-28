@@ -231,7 +231,7 @@
             }
             ${
               count > 0
-                ? `<div class="project-media-badges"><span class="media-chip">🌐 ${count} Fotos · Esfera 3D</span></div>`
+                ? `<div class="project-media-badges"><span class="media-chip">${count} Fotos · 3D</span></div>`
                 : ""
             }
           </div>
@@ -289,7 +289,7 @@
             <p class="project-card-desc">${video.description}</p>
             <div class="project-card-footer">
               <span class="project-client-label">${video.orientation === "vertical" ? "Formato vertical" : "Formato horizontal"}</span>
-              <button type="button" class="video-expand-btn" data-open-video-gallery="${idx}">⛶ Ver en grande</button>
+              <button type="button" class="video-expand-btn" data-open-video-gallery="${idx}">Ver en grande</button>
             </div>
           </div>
         </article>
@@ -314,7 +314,7 @@
             <p class="project-card-desc">${item.description}</p>
             <div class="project-card-footer">
               <span class="project-client-label">Diseño 3D</span>
-              <button type="button" class="video-expand-btn" data-open-3d-gallery="${idx}">⛶ Ver en grande</button>
+              <button type="button" class="video-expand-btn" data-open-3d-gallery="${idx}">Ver en grande</button>
             </div>
           </div>
         </article>
