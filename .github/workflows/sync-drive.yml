@@ -1,0 +1,37 @@
+name: Sincronizar Google Drive con Portafolio
+
+on:
+  schedule:
+    # Se ejecuta automáticamente cada 6 horas
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sincronizar carpetas públicas de Google Drive
+        run: node scripts/sync-drive.mjs
+
+      - name: Hacer commit y push si hay nuevos archivos
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add js/data.js
+            git commit -m "chore: sincronizar nuevos archivos desde Google Drive"
+            git push
+          else
+            echo "Sin cambios nuevos."
+          fi

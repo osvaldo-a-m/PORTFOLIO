@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería 3D Interactiva — Osvaldo Aguilar Moreno</title>
+  <meta name="description"
+    content="Galería fotográfica interactiva en esfera 3D de Osvaldo Aguilar Moreno: eventos sociales, sesiones de retrato y fotografía comercial." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <canvas id="ambient-bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+  <!-- CABECERA / NAVEGACIÓN -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-identity" aria-label="Ir a inicio">
+        <span class="brand-monogram">O</span>
+        <div class="brand-text">
+          <span class="brand-name">Osvaldo <span class="brand-lastname">Aguilar Moreno</span></span>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false"
+        aria-label="Abrir menú de navegación">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="main-nav-pills" class="nav-capsule" aria-label="Navegación principal">
+        <a href="index.html" class="nav-pill-btn">
+          <span>Perfil & Habilidades</span>
+        </a>
+        <a href="proyectos.html" class="nav-pill-btn">
+          <span>Proyectos Web</span>
+        </a>
+        <a href="portafolio.html" class="nav-pill-btn is-active" aria-current="page">
+          <span>Portafolio Fotográfico</span>
+        </a>
+        <a href="certificados.html" class="nav-pill-btn">
+          <span>Certificados</span>
+        </a>
+        <a href="contacto.html" class="nav-pill-btn">
+          <span>Contacto</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- GALERÍA EN ESFERA 3D INTERACTIVA -->
+  <main class="pages-viewport">
+    <section class="page-section is-active" aria-labelledby="sphere-gallery-title">
+      <div class="container">
+        <div class="sphere-top-nav">
+          <a href="portafolio.html" class="sphere-back-link">← Volver al Portafolio</a>
+          <div id="sphere-category-pills" class="filter-pills-row" role="navigation" aria-label="Cambiar categoría"></div>
+        </div>
+
+        <div class="page-hero-header sphere-header-compact">
+          <h1 id="sphere-gallery-title" class="page-main-title">Galería 3D</h1>
+          <p id="sphere-gallery-desc" class="page-main-lead"></p>
+        </div>
+
+        <div class="futuristic-card sphere-stage-card">
+          <div class="sphere-hud-top">
+            <span class="sphere-hint-pill">🖱️ Arrastra para rotar la esfera · Rueda para acercar · Clic en una foto para ampliarla</span>
+            <div class="sphere-controls-group">
+              <button type="button" id="sphere-autorotate-btn" class="toolbar-btn is-active" aria-pressed="true">⏸ Auto-rotar</button>
+              <button type="button" id="sphere-zoom-out" class="toolbar-btn" title="Alejar">−</button>
+              <button type="button" id="sphere-zoom-in" class="toolbar-btn" title="Acercar">+</button>
+              <button type="button" id="sphere-reset-btn" class="toolbar-btn" title="Restablecer vista">⟲ Centrar</button>
+            </div>
+          </div>
+
+          <div id="sphere-viewport" class="sphere-viewport">
+            <canvas id="sphere-wireframe-canvas" class="sphere-wireframe-canvas" aria-hidden="true"></canvas>
+            <div id="sphere-nodes-layer" class="sphere-nodes-layer"></div>
+          </div>
+
+          <div class="sphere-thumbs-bar">
+            <span class="sphere-thumbs-label">Selección rápida:</span>
+            <div id="sphere-quick-thumbs" class="sphere-quick-thumbs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VISOR LIGHTBOX DE FOTO SELECCIONADA -->
+  <div id="sphere-photo-lightbox" class="modal-backdrop" hidden role="dialog" aria-modal="true"
+    aria-labelledby="sphere-lightbox-title">
+    <div class="modal-overlay-click" data-close-sphere-lightbox></div>
+    <div class="cert-lightbox-window futuristic-card">
+      <header class="cert-lightbox-header">
+        <div>
+          <h2 id="sphere-lightbox-title" class="modal-main-title">Fotografía</h2>
+          <p id="sphere-lightbox-subtitle" class="modal-sub-client"></p>
+        </div>
+        <button type="button" class="modal-close-btn" data-close-sphere-lightbox aria-label="Cerrar foto">✕</button>
+      </header>
+
+      <div class="cert-lightbox-stage-wrap sphere-lightbox-stage">
+        <button type="button" id="sphere-photo-prev" class="gallery-nav-arrow gallery-nav-arrow--prev"
+          aria-label="Foto anterior">‹</button>
+
+        <div class="sphere-lightbox-img-wrap">
+          <img id="sphere-lightbox-img" class="sphere-lightbox-img" alt="Fotografía seleccionada" />
+        </div>
+
+        <button type="button" id="sphere-photo-next" class="gallery-nav-arrow gallery-nav-arrow--next"
+          aria-label="Siguiente foto">›</button>
+      </div>
+
+      <footer class="cert-lightbox-footer">
+        <span id="sphere-lightbox-filename"></span>
+        <span id="sphere-lightbox-counter" class="cert-counter-text">1 / 1</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/viewer360.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/sphere-gallery.js"></script>
+</body>
+
+</html>

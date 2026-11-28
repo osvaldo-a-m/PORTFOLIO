@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certificados — Osvaldo Aguilar Moreno</title>
+  <meta name="description"
+    content="Certificados y constancias de Osvaldo Aguilar Moreno en diseño digital, soluciones web, SEO local, automatización con IA y producción audiovisual." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <canvas id="ambient-bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+  <!-- CABECERA / NAVEGACIÓN -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-identity" aria-label="Ir a inicio">
+        <span class="brand-monogram">O</span>
+        <div class="brand-text">
+          <span class="brand-name">Osvaldo <span class="brand-lastname">Aguilar Moreno</span></span>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false"
+        aria-label="Abrir menú de navegación">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="main-nav-pills" class="nav-capsule" aria-label="Navegación principal">
+        <a href="index.html" class="nav-pill-btn">
+          <span>Perfil & Habilidades</span>
+        </a>
+        <a href="proyectos.html" class="nav-pill-btn">
+          <span>Proyectos Web</span>
+        </a>
+        <a href="portafolio.html" class="nav-pill-btn">
+          <span>Portafolio Fotográfico</span>
+        </a>
+        <a href="certificados.html" class="nav-pill-btn is-active" aria-current="page">
+          <span>Certificados</span>
+        </a>
+        <a href="contacto.html" class="nav-pill-btn">
+          <span>Contacto</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PÁGINA DE CERTIFICADOS -->
+  <main class="pages-viewport">
+    <section class="page-section is-active" aria-labelledby="cert-heading">
+      <div class="container">
+        <div class="page-hero-header">
+          <h1 id="cert-heading" class="page-main-title">Certificados y Reconocimientos</h1>
+          <p class="page-main-lead">
+            Selecciona cualquier certificado para abrirlo y verlo en grande.
+          </p>
+        </div>
+
+        <div id="certificates-grid" class="certificates-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VISOR LIGHTBOX DE CERTIFICADOS EN GRANDE -->
+  <div id="certificate-lightbox" class="modal-backdrop" hidden role="dialog" aria-modal="true"
+    aria-labelledby="lightbox-cert-title">
+    <div class="modal-overlay-click" data-close-cert-lightbox></div>
+    <div class="cert-lightbox-window futuristic-card">
+      <header class="cert-lightbox-header">
+        <div>
+          <h2 id="lightbox-cert-title" class="modal-main-title">Título del Certificado</h2>
+          <p id="lightbox-cert-issuer" class="modal-sub-client">Institución · Año</p>
+        </div>
+
+        <div class="cert-lightbox-toolbar">
+          <button type="button" id="cert-zoom-out" class="toolbar-btn" title="Alejar">−</button>
+          <button type="button" id="cert-zoom-reset" class="toolbar-btn" title="Restaurar zoom">100%</button>
+          <button type="button" id="cert-zoom-in" class="toolbar-btn" title="Acercar">+</button>
+          <button type="button" id="cert-download-btn" class="toolbar-btn" title="Descargar imagen del certificado">⬇
+            PNG</button>
+          <label class="toolbar-btn toolbar-upload-label" title="Probar con una imagen de certificado propia">
+            <span>Cargar imagen</span>
+            <input type="file" id="cert-custom-file-input" accept="image/*" hidden />
+          </label>
+          <button type="button" class="modal-close-btn" data-close-cert-lightbox
+            aria-label="Cerrar visor de certificado">✕</button>
+        </div>
+      </header>
+
+      <div class="cert-lightbox-stage-wrap">
+        <button type="button" id="cert-prev-btn" class="gallery-nav-arrow gallery-nav-arrow--prev"
+          aria-label="Certificado anterior">‹</button>
+
+        <div class="cert-viewport-scroll">
+          <div id="lightbox-zoom-target" class="lightbox-zoom-target">
+            <canvas id="lightbox-cert-canvas" class="lightbox-cert-canvas"></canvas>
+            <img id="lightbox-cert-img" class="lightbox-cert-img" alt="Vista en grande del certificado" hidden />
+            <iframe id="lightbox-cert-iframe" class="lightbox-cert-iframe" title="Vista en grande del certificado" allow="autoplay" hidden></iframe>
+          </div>
+        </div>
+
+        <button type="button" id="cert-next-btn" class="gallery-nav-arrow gallery-nav-arrow--next"
+          aria-label="Siguiente certificado">›</button>
+      </div>
+
+      <footer class="cert-lightbox-footer">
+        <p id="lightbox-cert-desc"></p>
+        <span id="lightbox-cert-counter" class="cert-counter-text">1 / 4</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/viewer360.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

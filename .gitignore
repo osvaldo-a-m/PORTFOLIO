@@ -1,0 +1,8 @@
+# Videos pesados locales (ya se cargan desde Google Drive)
+multimedia/VIdeos/
+multimedia/3D/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini

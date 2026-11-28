@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osvaldo Aguilar Moreno — Currículum y Portafolio</title>
+  <meta name="description"
+    content="Currículum y portafolio profesional de Osvaldo Aguilar Moreno. Diseño Digital, Soluciones Web, Marketing Digital, Automatización con IA y Fotografía." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <canvas id="ambient-bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow ambient-glow--top" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--bottom" aria-hidden="true"></div>
+
+  <!-- CABECERA / NAVEGACIÓN -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-identity" aria-label="Ir a inicio">
+        <span class="brand-monogram">O</span>
+        <div class="brand-text">
+          <span class="brand-name">Osvaldo <span class="brand-lastname">Aguilar Moreno</span></span>
+        </div>
+      </a>
+
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false"
+        aria-label="Abrir menú de navegación">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="main-nav-pills" class="nav-capsule" aria-label="Navegación principal">
+        <a href="index.html" class="nav-pill-btn is-active" aria-current="page">
+          <span>Perfil & Habilidades</span>
+        </a>
+        <a href="proyectos.html" class="nav-pill-btn">
+          <span>Proyectos Web</span>
+        </a>
+        <a href="portafolio.html" class="nav-pill-btn">
+          <span>Portafolio Fotográfico</span>
+        </a>
+        <a href="certificados.html" class="nav-pill-btn">
+          <span>Certificados</span>
+        </a>
+        <a href="contacto.html" class="nav-pill-btn">
+          <span>Contacto</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL: ESTRUCTURA DE CV -->
+  <main class="pages-viewport">
+    <div class="container">
+      <article class="cv-sheet">
+
+        <!-- ENCABEZADO DEL CV -->
+        <header class="cv-header-card futuristic-card">
+          <div class="cv-header-top">
+            <h1 class="cv-name">
+              OSVALDO <span class="text-gradient-lilac">AGUILAR MORENO</span>
+            </h1>
+            <p class="cv-role">
+              Diseño Digital <span class="cv-role-sep">|</span> Soluciones Web <span class="cv-role-sep">|</span>
+              Marketing Digital, Automatización y Fotografía
+            </p>
+          </div>
+
+          <!-- Botones de contacto directo (llamar y enviar correo) e información -->
+          <div class="cv-contact-strip">
+            <div class="cv-contact-item">
+              <span class="cv-contact-val">Cuernavaca, Morelos</span>
+            </div>
+            <a href="tel:7771821286" class="cv-contact-item cv-contact-btn" aria-label="Llamar al 7771821286">
+              <span class="cv-contact-val"> 777 182 1286</span>
+            </a>
+            <a href="mailto:osvaldoaguilar1251@gmail.com" class="cv-contact-item cv-contact-btn"
+              aria-label="Enviar correo a osvaldoaguilar1251@gmail.com">
+              <span class="cv-contact-val">osvaldoaguilar1251@gmail.com</span>
+            </a>
+          </div>
+        </header>
+
+        <!-- CUERPO DEL CV EN 2 COLUMNAS (1 COLUMNA EN MÓVIL) -->
+        <div class="cv-grid-layout">
+
+          <!-- COLUMNA PRINCIPAL: PERFIL, EXPERIENCIA Y FORMACIÓN ACADÉMICA -->
+          <div class="cv-main-col">
+
+            <!-- PERFIL PROFESIONAL -->
+            <section class="cv-section-card futuristic-card" aria-labelledby="cv-perfil-title">
+              <div class="cv-section-head">
+                <h2 id="cv-perfil-title" class="cv-section-title">Perfil Profesional</h2>
+              </div>
+              <p class="cv-body-text">
+                Soy estudiante de <strong>Diseño Digital y Producción Audiovisual</strong> con experiencia práctica en
+                la creación de sitios web, marketing digital, SEO local, administración de plataformas digitales y
+                automatización de procesos con inteligencia artificial. También realizo fotografía de eventos, retrato y
+                <strong>recorridos virtuales en 360°</strong>. He colaborado en proyectos reales para negocios,
+                combinando el diseño visual con herramientas tecnológicas para mejorar su presencia en internet y
+                facilitar su trabajo diario.
+              </p>
+            </section>
+
+            <!-- EXPERIENCIA PROFESIONAL -->
+            <section class="cv-section-card futuristic-card" aria-labelledby="cv-exp-title">
+              <div class="cv-section-head">
+                <h2 id="cv-exp-title" class="cv-section-title">Experiencia Profesional</h2>
+              </div>
+
+              <!-- Puesto 1: BackYou -->
+              <div class="cv-job-block">
+                <div class="cv-job-header">
+                  <div>
+                    <h3 class="cv-job-title">BackYou | Diseño Digital y Soluciones Digitales</h3>
+                    <p class="cv-job-sub">Cuentas de restaurantes y negocios en Estados Unidos</p>
+                  </div>
+                  <span class="cv-period-pill">Abril 2025 - Septiembre 2026 </span>
+                </div>
+
+                <ul class="cv-bullet-list">
+                  <li>Administración de seis cuentas de restaurantes en Estados Unidos.</li>
+                  <li>Gestión y actualización de perfiles empresariales en Google Business Profile y Tripadvisor.</li>
+                  <li>Administración de plataformas de reservaciones y presencia digital, incluyendo OpenTable.</li>
+                  <li>Implementación y actualización de sitios web mediante Popmenu, plataforma de gestión
+                    restaurantera.</li>
+                  <li>Automatización del seguimiento de reseñas de Google mediante Make.</li>
+                  <li>Gestión de canales de YouTube y publicación de contenido audiovisual.</li>
+                  <li>Actualización de publicaciones, novedades, promociones y anuncios en perfiles de Google Business
+                    Profile.</li>
+                  <li>Aplicación de estrategias de SEO local y posicionamiento digital.</li>
+                  <li>Gestión de clientes y procesos comerciales mediante Kommo CRM.</li>
+                  <li>Implementación de chatbots, automatizaciones y flujos de trabajo con n8n y Make.</li>
+                  <li>Integración de herramientas de inteligencia artificial y servicios externos.</li>
+                  <li>Creación de materiales gráficos y contenido digital para campañas comerciales.</li>
+                </ul>
+              </div>
+
+              <hr class="cv-divider" />
+
+              <!-- Puesto 2: Fotógrafo Freelance -->
+              <div class="cv-job-block">
+                <div class="cv-job-header">
+                  <div>
+                    <h3 class="cv-job-title">Fotógrafo Freelance | Eventos Sociales y Sesiones de Retrato</h3>
+                    <p class="cv-job-sub">Fotografía independiente · Cuernavaca, Morelos</p>
+                  </div>
+                  <span class="cv-period-pill">2020 — Actualidad</span>
+                </div>
+
+                <ul class="cv-bullet-list">
+                  <li>Cobertura fotográfica para diferentes tipos de eventos sociales (bodas, XV años, graduaciones y
+                    reuniones).</li>
+                  <li>Planeación y dirección de sesiones fotográficas de retrato en exterior, estudio y locación.</li>
+                  <li>Selección, revelado digital, corrección de color y retoque en Adobe Lightroom, Photoshop y
+                    Affinity.</li>
+                  <li>Captura y edición de fotografía para recorridos virtuales en 360°.</li>
+                </ul>
+              </div>
+            </section>
+
+            <!-- FORMACIÓN ACADÉMICA -->
+            <section class="cv-section-card futuristic-card" aria-labelledby="cv-edu-title">
+              <div class="cv-section-head">
+                <h2 id="cv-edu-title" class="cv-section-title">Formación Académica</h2>
+              </div>
+
+              <div class="cv-edu-list">
+                <div class="cv-edu-block">
+                  <div class="cv-job-header">
+                    <div>
+                      <h3 class="cv-job-title">Universidad Tecnológica Emiliano Zapata (UTEZ)</h3>
+                      <p class="cv-edu-career">Diseño Digital y Producción Audiovisual</p>
+                    </div>
+                    <span class="cv-period-pill">[Grado académico y periodo correspondiente]</span>
+                  </div>
+                </div>
+
+                <hr class="cv-divider" />
+
+                <div class="cv-edu-block">
+                  <div class="cv-job-header">
+                    <div>
+                      <h3 class="cv-job-title">Colegio de Bachilleres Plantel 01 (COBAEM 01)</h3>
+                      <p class="cv-edu-career">Físico-Matemático con especialidad en Contabilidad</p>
+                    </div>
+                    <span class="cv-period-pill">Egresado</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- COLUMNA LATERAL: HABILIDADES, IDIOMAS Y HERRAMIENTAS -->
+          <aside class="cv-side-col">
+
+            <!-- HABILIDADES -->
+            <section class="cv-section-card futuristic-card" aria-labelledby="cv-skills-title">
+              <div class="cv-section-head">
+                <h2 id="cv-skills-title" class="cv-section-title">Habilidades</h2>
+              </div>
+
+              <div class="cv-skills-groups">
+                <div class="cv-skill-group">
+                  <h3 class="cv-skill-group-title">Diseño y soluciones web</h3>
+                  <ul class="cv-bullet-list cv-bullet-list--compact">
+                    <li>Diseño de interfaces y sitios web funcionales.</li>
+                    <li>Implementación de sitios web con apoyo de herramientas de IA.</li>
+                    <li>Gestión de plataformas y contenido digital.</li>
+                    <li>Diseño gráfico y comunicación visual.</li>
+                  </ul>
+                </div>
+
+                <div class="cv-skill-group">
+                  <h3 class="cv-skill-group-title">Marketing digital y gestión de plataformas</h3>
+                  <ul class="cv-bullet-list cv-bullet-list--compact">
+                    <li>SEO local y optimización de presencia digital.</li>
+                    <li>Gestión de Google Business Profile, Tripadvisor y OpenTable.</li>
+                    <li>Gestión de contenido y publicaciones comerciales.</li>
+                    <li>Administración de canales de YouTube.</li>
+                    <li>Conocimientos básicos de Meta Ads.</li>
+                  </ul>
+                </div>
+
+                <div class="cv-skill-group">
+                  <h3 class="cv-skill-group-title">Automatización e inteligencia artificial</h3>
+                  <ul class="cv-bullet-list cv-bullet-list--compact">
+                    <li>Diseño e implementación de flujos de automatización con n8n y Make.</li>
+                    <li>Automatización del seguimiento de reseñas de Google.</li>
+                    <li>Implementación de chatbots y asistentes digitales.</li>
+                    <li>Integración de herramientas y servicios mediante APIs.</li>
+                    <li>Aplicación de IA para optimizar procesos de trabajo.</li>
+                  </ul>
+                </div>
+
+                <div class="cv-skill-group">
+                  <h3 class="cv-skill-group-title">Fotografía, video y recorridos 360°</h3>
+                  <ul class="cv-bullet-list cv-bullet-list--compact">
+                    <li>Fotografía para eventos sociales, sesiones de retrato y contenido comercial.</li>
+                    <li>Edición de audio y video en Premiere Pro y DaVinci Resolve.</li>
+                    <li>Creación de recorridos virtuales en 360° para negocios y espacios.</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <!-- IDIOMAS -->
+            <section class="cv-section-card futuristic-card" aria-labelledby="cv-lang-title">
+              <div class="cv-section-head">
+                <h2 id="cv-lang-title" class="cv-section-title">Idiomas</h2>
+              </div>
+              <div class="cv-lang-box">
+                <div class="cv-lang-row">
+                  <strong>Español</strong>
+                  <span class="cv-period-pill">Nativo</span>
+                </div>
+                <div class="cv-lang-row">
+                  <strong>Inglés</strong>
+                  <span class="cv-period-pill">Nivel B2</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- PROGRAMAS Y HERRAMIENTAS -->
+            <section class="cv-section-card futuristic-card" aria-labelledby="cv-tools-title">
+              <div class="cv-section-head">
+                <h2 id="cv-tools-title" class="cv-section-title">Programas y Herramientas</h2>
+              </div>
+
+              <div class="cv-tools-tags">
+                <span class="cv-tool-chip">Adobe Illustrator</span>
+                <span class="cv-tool-chip">Adobe Lightroom</span>
+                <span class="cv-tool-chip">Adobe Premiere Pro</span>
+                <span class="cv-tool-chip">DaVinci Resolve</span>
+                <span class="cv-tool-chip">Affinity</span>
+                <span class="cv-tool-chip">Adobe Photoshop</span>
+                <span class="cv-tool-chip">Kommo CRM</span>
+                <span class="cv-tool-chip">Make</span>
+                <span class="cv-tool-chip">n8n</span>
+                <span class="cv-tool-chip">Popmenu</span>
+                <span class="cv-tool-chip">WordPress</span>
+                <span class="cv-tool-chip">WooCommerce</span>
+                <span class="cv-tool-chip">Supabase</span>
+                <span class="cv-tool-chip">Google Business Profile</span>
+                <span class="cv-tool-chip">Tripadvisor</span>
+                <span class="cv-tool-chip">OpenTable</span>
+                <span class="cv-tool-chip">YouTube Studio</span>
+                <span class="cv-tool-chip">Meta Ads</span>
+                <span class="cv-tool-chip">Herramientas de IA generativa</span>
+                <span class="cv-tool-chip">Recorridos Virtuales 360°</span>
+              </div>
+            </section>
+
+          </aside>
+
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/viewer360.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
