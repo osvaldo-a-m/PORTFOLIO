@@ -915,7 +915,7 @@
 
   /**
    * ==========================================================================
-   * 8. FORMULARIO DE CONTACTO (ABRE MAILTO DIRECTO)
+   * 8. FORMULARIO DE CONTACTO (WEBHOOK MAKE)
    * ==========================================================================
    */
   function initContactForm() {
@@ -923,27 +923,56 @@
     const feedback = document.getElementById("contact-form-feedback");
     if (!form) return;
 
-    form.addEventListener("submit", (e) => {
+    const WEBHOOK_URL = "https://hook.us2.make.com/vwbkerzpkqu45ke3ebm8ysxylw2ohcwx";
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitTextEl = submitBtn ? submitBtn.querySelector("span") : null;
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const formData = new FormData(form);
-      const name = formData.get("name") || "";
-      const contact = formData.get("contact") || "";
-      const service = formData.get("service") || "Consulta desde portafolio";
-      const message = formData.get("message") || "";
+      const payload = {
+        name: String(formData.get("name") || "").trim(),
+        contact: String(formData.get("contact") || "").trim(),
+        service: String(formData.get("service") || "Consulta desde portafolio").trim(),
+        message: String(formData.get("message") || "").trim(),
+        submittedAt: new Date().toISOString(),
+        source: window.location.href
+      };
 
-      const subject = encodeURIComponent(`${service} — ${name}`);
-      const body = encodeURIComponent(
-        `Hola Osvaldo,\n\nMi nombre es ${name} (${contact}).\nMe interesa: ${service}\n\nMensaje:\n${message}`
-      );
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitTextEl) submitTextEl.textContent = "Enviando...";
+      if (feedback) feedback.hidden = true;
 
-      window.location.href = `mailto:osvaldoaguilar1251@gmail.com?subject=${subject}&body=${body}`;
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
 
-      if (feedback) {
-        feedback.hidden = false;
-        feedback.innerHTML = `
-          <strong>✓ Abriendo tu aplicación de correo...</strong>
-          <span>Si no se abre automáticamente, puedes escribir directamente a <strong>osvaldoaguilar1251@gmail.com</strong>.</span>
-        `;
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        form.reset();
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.innerHTML = `
+            <strong>Mensaje enviado correctamente</strong>
+            <span>Gracias por contactarme, te responderé a la brevedad.</span>
+          `;
+        }
+      } catch (err) {
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.innerHTML = `
+            <strong>No se pudo enviar el mensaje</strong>
+            <span>Intenta de nuevo o escribe directamente a <strong>osvaldoaguilar1251@gmail.com</strong>.</span>
+          `;
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitTextEl) submitTextEl.textContent = "Enviar mensaje";
       }
     });
   }
