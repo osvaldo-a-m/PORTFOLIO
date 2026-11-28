@@ -260,13 +260,12 @@
     }
 
     const renderVideoPreview = (item) => {
-      const isVertical = item.orientation === "vertical";
       const url = item.iframeUrl || item.videoUrl || "";
       if (item.iframeUrl || url.includes("drive.google.com")) {
-        return `<iframe class="portfolio-video-iframe" src="${url}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+        return `<iframe class="portfolio-video-iframe" src="${url}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" loading="lazy"></iframe>`;
       }
       if (item.videoUrl) {
-        return `<video class="portfolio-video-player ${isVertical ? "portfolio-video-player--vertical" : ""}" src="${item.videoUrl}" controls preload="metadata" playsinline></video>`;
+        return `<video class="portfolio-video-player" src="${item.videoUrl}" controls preload="metadata" playsinline></video>`;
       }
       if (item.imageUrl) {
         return `<img src="${item.imageUrl}" alt="${item.title}" class="tour-thumb-img" loading="lazy" />`;
@@ -276,11 +275,10 @@
 
     if (videoGrid && PORTFOLIO_DATA.videoGallery) {
       videoGrid.innerHTML = PORTFOLIO_DATA.videoGallery
-        .map((video) => {
-          const isVertical = video.orientation === "vertical";
-          return `
+        .map(
+          (video, idx) => `
         <article class="futuristic-card photo-portfolio-card">
-          <div class="project-preview-wrap ${isVertical ? "project-preview-wrap--vertical" : ""}">
+          <div class="project-preview-wrap video-preview-wrap">
             ${renderVideoPreview(video)}
           </div>
           <div class="project-card-body">
@@ -289,20 +287,23 @@
             </div>
             <h3 class="project-card-title">${video.title}</h3>
             <p class="project-card-desc">${video.description}</p>
+            <div class="project-card-footer">
+              <span class="project-client-label">${video.orientation === "vertical" ? "Formato vertical" : "Formato horizontal"}</span>
+              <button type="button" class="video-expand-btn" data-open-video-gallery="${idx}">⛶ Ver en grande</button>
+            </div>
           </div>
         </article>
-      `;
-        })
+      `
+        )
         .join("");
     }
 
     if (threeDGrid && PORTFOLIO_DATA.projects3D) {
       threeDGrid.innerHTML = PORTFOLIO_DATA.projects3D
-        .map((item) => {
-          const isVertical = item.orientation === "vertical";
-          return `
+        .map(
+          (item, idx) => `
         <article class="futuristic-card photo-portfolio-card">
-          <div class="project-preview-wrap ${isVertical ? "project-preview-wrap--vertical" : ""}">
+          <div class="project-preview-wrap video-preview-wrap">
             ${renderVideoPreview(item)}
           </div>
           <div class="project-card-body">
@@ -311,10 +312,14 @@
             </div>
             <h3 class="project-card-title">${item.title}</h3>
             <p class="project-card-desc">${item.description}</p>
+            <div class="project-card-footer">
+              <span class="project-client-label">Diseño 3D</span>
+              <button type="button" class="video-expand-btn" data-open-3d-gallery="${idx}">⛶ Ver en grande</button>
+            </div>
           </div>
         </article>
-      `;
-        })
+      `
+        )
         .join("");
 
       PORTFOLIO_DATA.projects3D.forEach((item, idx) => {
@@ -324,6 +329,68 @@
         }
       });
     }
+
+    initVideoLightbox();
+  }
+
+  function initVideoLightbox() {
+    const lightbox = document.getElementById("video-lightbox");
+    const stage = document.getElementById("video-lightbox-stage");
+    const titleEl = document.getElementById("video-lightbox-title");
+    const catEl = document.getElementById("video-lightbox-cat");
+    const descEl = document.getElementById("video-lightbox-desc");
+    if (!lightbox || !stage) return;
+
+    const openVideo = (item) => {
+      if (!item) return;
+      const isVertical = item.orientation === "vertical";
+      const url = item.iframeUrl || item.videoUrl || "";
+
+      if (titleEl) titleEl.textContent = item.title;
+      if (catEl) catEl.textContent = item.category;
+      if (descEl) descEl.textContent = item.description;
+
+      stage.classList.toggle("video-lightbox-stage--vertical", isVertical);
+
+      if (item.iframeUrl || url.includes("drive.google.com")) {
+        stage.innerHTML = `<iframe src="${url}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true"></iframe>`;
+      } else if (item.videoUrl) {
+        stage.innerHTML = `<video src="${item.videoUrl}" controls autoplay playsinline></video>`;
+      }
+
+      lightbox.hidden = false;
+      document.body.classList.add("modal-open");
+    };
+
+    const closeVideo = () => {
+      lightbox.hidden = true;
+      document.body.classList.remove("modal-open");
+      stage.innerHTML = "";
+    };
+
+    document.querySelectorAll("[data-open-video-gallery]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-open-video-gallery"));
+        openVideo((PORTFOLIO_DATA.videoGallery || [])[idx]);
+      });
+    });
+
+    document.querySelectorAll("[data-open-3d-gallery]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-open-3d-gallery"));
+        openVideo((PORTFOLIO_DATA.projects3D || [])[idx]);
+      });
+    });
+
+    lightbox.querySelectorAll("[data-close-video-lightbox]").forEach((el) => {
+      el.addEventListener("click", closeVideo);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (!lightbox.hidden && e.key === "Escape") {
+        closeVideo();
+      }
+    });
   }
 
   /**
