@@ -24,7 +24,7 @@ const PORTFOLIO_DATA = {
     {
       institution: "Universidad Tecnológica Emiliano Zapata (UTEZ)",
       degree: "Diseño Digital y Producción Audiovisual",
-      period: "[Grado académico y periodo correspondiente]"
+      period: ""
     },
     {
       institution: "Colegio de Bachilleres Plantel 01 (COBAEM 01)",

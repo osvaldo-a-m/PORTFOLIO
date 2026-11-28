@@ -40,6 +40,12 @@
         if (!card) return;
         const collapsed = card.classList.toggle("is-collapsed");
         btn.setAttribute("aria-expanded", String(!collapsed));
+        if (!collapsed) {
+          const iframe = card.querySelector("iframe[data-src]");
+          if (iframe && !iframe.getAttribute("src")) {
+            iframe.setAttribute("src", iframe.getAttribute("data-src"));
+          }
+        }
       });
     });
   }
@@ -259,9 +265,23 @@
       });
     }
 
-    const renderVideoPreview = (item) => {
+    const getDriveThumbUrl = (url) => {
+      const m = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w800` : "";
+    };
+
+    const renderVideoPreview = (item, triggerAttr) => {
       const url = item.iframeUrl || item.videoUrl || "";
-      if (item.iframeUrl || url.includes("drive.google.com")) {
+      if (url.includes("drive.google.com")) {
+        const thumb = getDriveThumbUrl(url);
+        return `
+          <button type="button" class="video-thumb-trigger" ${triggerAttr} aria-label="Reproducir ${item.title}">
+            ${thumb ? `<img src="${thumb}" alt="${item.title}" class="tour-thumb-img" loading="lazy" />` : ""}
+            <span class="video-play-circle" aria-hidden="true">▶</span>
+          </button>
+        `;
+      }
+      if (item.iframeUrl) {
         return `<iframe class="portfolio-video-iframe" src="${url}" title="${item.title}" frameborder="0" allow="autoplay; fullscreen" allowfullscreen="true" webkitallowfullscreen="true" mozallowfullscreen="true" loading="lazy"></iframe>`;
       }
       if (item.videoUrl) {
@@ -279,7 +299,7 @@
           (video, idx) => `
         <article class="futuristic-card photo-portfolio-card">
           <div class="project-preview-wrap video-preview-wrap">
-            ${renderVideoPreview(video)}
+            ${renderVideoPreview(video, `data-open-video-gallery="${idx}"`)}
           </div>
           <div class="project-card-body">
             <div class="project-card-meta">
@@ -304,7 +324,7 @@
           (item, idx) => `
         <article class="futuristic-card photo-portfolio-card">
           <div class="project-preview-wrap video-preview-wrap">
-            ${renderVideoPreview(item)}
+            ${renderVideoPreview(item, `data-open-3d-gallery="${idx}"`)}
           </div>
           <div class="project-card-body">
             <div class="project-card-meta">
